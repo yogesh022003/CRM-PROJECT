@@ -1,0 +1,146 @@
+.body{
+    background-color: beige;
+}
+
+.column-names{
+    display: grid;
+    grid-template-columns: 50px 1fr 1fr 0.7fr 0.5fr;
+}
+
+.c-id{
+    font-family: 'Roboto' , sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    border-bottom: 2px;
+    border-bottom-style:solid ;
+    border-bottom-color: black ;
+    margin-bottom: 10px;
+    height: 40px;
+}
+
+.c-name{
+    font-family: 'Roboto' , sans-serif;
+     display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    border-bottom: 2px;
+    border-bottom-style:solid ;
+    border-bottom-color: black ;
+    margin-bottom: 10px;
+}
+
+.c-email{
+    font-family: 'Roboto' , sans-serif;
+     display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    border-bottom: 2px;
+    border-bottom-style:solid ;
+    border-bottom-color: black ;
+   margin-bottom: 10px;
+}
+
+.c-role{
+    font-family: 'Roboto' , sans-serif;
+     display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    border-bottom: 2px;
+    border-bottom-style:solid ;
+    border-bottom-color: black ;
+    margin-bottom: 10px;
+}
+
+.c-profile{
+    font-family: 'Roboto' , sans-serif;
+     display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    border-bottom: 2px;
+    border-bottom-style:solid ;
+    border-bottom-color: black ;
+    margin-bottom: 10px;
+}
+
+.staff-table{
+    
+    display: grid;
+    grid-template-columns: 50px 1fr 1fr 0.7fr 0.5fr;
+    
+   
+    
+}
+
+.id,.name,.email,.role,.profile{
+     font-family: 'Roboto' , sans-serif;
+    font-size: 20px;
+    border-bottom: 1.5px;
+    border-bottom-style:solid ;
+    border-bottom-color: black ;
+    
+}
+
+
+.id{
+   
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom-left-radius: 35px;
+    border-left: 2px;
+    border-left-style:solid ;
+    border-left-color: rgb(137, 9, 9) ;
+}
+
+.name{
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.email{
+   
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.role{
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile{
+   
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-button{
+    color: wheat;
+    font-size: 15px;
+    font-family:'Roboto' , sans-serif ;
+    background-color: rgb(158, 36, 36);
+    border-style: none;
+    border-radius: 20px;
+    height: 40px;
+    width: 60px;
+    transition: color , 0.4s;
+}
+
+.profile-button:hover{
+    color: rgb(158, 36, 36);
+    background-color: wheat;
+    cursor: pointer;
+}

@@ -1,0 +1,180 @@
+.body {
+   margin: 0px;
+   font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.layout{
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+.header{
+    display: flex;
+    align-items: center;
+    background-color: #1B2235;
+    height: 60px;
+    color: whitesmoke;
+    position: fixed;
+    width: 100%;
+   
+}
+
+.content{
+    
+    display: flex;
+    height: 100%;
+    
+    flex-direction: row ;
+    
+    
+}
+
+.main-content{
+    margin-left: 250px;
+    margin-top: 60px;
+    background-color: #F4F3FC;
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    margin-right: 0px;
+    flex: 1;
+    
+
+}
+
+.welcome{
+   background: linear-gradient(to right , #85B0FD , #5987FC , #A3A2F9); 
+   height: 102px;
+   margin: 20px;
+   border-radius: 10px;
+   display: flex;
+   font-size: 50px;
+   align-items: center;
+   justify-content: center;
+   font-weight: bold;
+   
+}
+
+.product-info{
+    background-color: #FFFFFF;
+    margin: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    font-size: 25px;
+    flex: 1;
+    margin-left:200px ;
+    margin-right: 200px;
+    border-radius: 15px;
+}
+
+.detail{
+    margin-left: 50px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    color:#174477;
+}
+
+
+.side-bar{
+    position: fixed;
+    margin-top: 60px;
+    background-color: #1E2437;
+    display: flex;
+    flex-direction: column;
+    width: 250px;
+    color: white;
+    height: 100%;
+    z-index: 0.9;
+    
+
+}
+
+
+
+.side-content{
+    color: white;
+    background-color: #1E2437;
+    border-style: none;
+    height: 65px;
+    display: flex;
+    transition: background-color , 0.3s;
+    border-bottom-left-radius:20px ;
+    width: 100%;
+    
+}
+
+
+.side-content:hover{
+    background-color: chocolate;
+    cursor: pointer;
+}
+
+.home-button{
+    width: 20px;
+    transform: scale(2);
+}
+
+.side-product-logo{
+    width: 20px;
+    transform:scale(1.5);
+}
+.side-cus-logo{
+    
+    width: 20px;
+    transform:scale(4.2);
+}
+.side-stock-logo{
+    
+    width: 20px;
+    transform:scale(2.3);
+}
+.side-logout-logo{
+    
+    width: 20px;
+    transform:scale(1.5);
+}
+.side-complaint-logo{
+    
+    width: 20px;
+    transform:scale(2);
+}
+.side-staff-logo{
+    
+    width: 20px;
+    transform:scale(1.6);
+}
+.side-cart-logo{
+    
+    width: 20px;
+    transform:scale(2);
+}
+
+.side-icon{
+    
+    width: 30%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.side-text{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#sep{
+    height: 80px;
+    border-bottom: 2px solid black;
+    border-bottom-left-radius: 20px;
+
+}
+
+
+
+
+

@@ -1,0 +1,111 @@
+.body{
+    background-color: rgb(43, 36, 36);
+    display: flex;
+    justify-content: center;
+    
+}
+
+.login-container{
+  
+    flex-direction: column;
+    margin-top: 200px;
+    display: flex;
+    width: 450px;
+    
+    
+    
+    
+}
+
+.name{
+   
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Roboto' , sans-serif;
+    font-size: 20px;
+    justify-content: space-around;
+    margin-bottom: 10px;
+}
+.input-name{
+    height: 80%;
+    border-radius: 5px;
+    border-style: none;
+    width: 60%;
+}
+
+.email{
+   
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    font-family: 'Roboto' , sans-serif;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.email-input{
+    height: 80%;
+    border-radius: 5px;
+    border-style: none;
+    width: 60%;
+}
+
+.password{
+    
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    font-family: 'Roboto' , sans-serif;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.password-input{
+    height: 80%;
+    border-radius: 5px;
+    border-style: none;
+    width: 60%;
+}
+
+.login-button{
+    
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    font-family: 'Roboto' , sans-serif;
+    align-items: center;
+    height: 60px;
+    margin-left: 85px;
+    margin-right: 85px;
+}
+
+.login-button-child{
+    height: 60%;
+    width: 100%;
+    background-color: rgb(30, 12, 223);
+    border-style: none;
+    border-radius: 80px;
+    color: white;
+}
+
+.forgetpass-button{
+   
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    font-family: 'Roboto' , sans-serif;
+    align-items: center;
+    margin-left: 85px;
+    margin-right: 85px;
+}
+
+.forgetpass-button-child{
+
+    width: 100%;
+    height: 70%;
+    border-radius: 85px;
+    border-style: none;
+
+}

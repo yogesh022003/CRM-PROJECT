@@ -1,0 +1,35 @@
+.body{
+    margin: 0;
+}
+
+.header{
+    background-color: blue;
+    color: whitesmoke;
+    text-align: center;
+    height: 60px;
+   position: fixed;
+    width: 100%;
+
+}
+
+.content{
+    
+    display: flex;
+    height: 1000px;
+    background-color: chartreuse;
+}
+
+.side{
+    margin-top: 60px;
+    background-color: brown;
+    width: 200px;
+    position: fixed;
+    height: 100%;
+}
+
+.main{
+    margin-top: 60px;
+    background-color: chocolate;
+    width: 100%;
+    margin-left: 200px;
+}

@@ -1,7 +1,7 @@
 let data = [];
 document.addEventListener('DOMContentLoaded',async function (){
 
-    const response = await fetch('http://127.0.0.1:8000/orders',{
+    const response = await fetch('http://127.0.0.1:8000/common/orders',{
         method : "GET",
         headers : {
             'Accept' : 'application/json',
@@ -16,11 +16,11 @@ document.addEventListener('DOMContentLoaded',async function (){
         
               output += `<div  class="product-info">
                 <div class="detail" id="id">ORDER ID : ${element.id}</div>
-                <div class="detail" id="name">CUSTOMER ID : ${element.customer_id}</div>
+                <div class="detail" id="name">CUSTOMER ID : ${element.user_id}</div>
                 <div class="detail" id="email">PRODUCT ID : ${element.product_id}</div>
                 <div class="detail" id="Srole">QUANTITY : ${element.quantity}</div>
                 <div class="detail" id="Srole">ORDER PLACED ON : ${element.created_at}</div>
-                <form class="detail" method="get" action="/details/${element.customer_id}/${element.product_id}/${element.id}">
+                <form class="detail" method="get" action="/common/OrderDetails/${element.user_id}/${element.product_id}/${element.id}">
                     <button class="search-button" type="submit">Details</button>
                 </form>               
             </div>`;
@@ -42,11 +42,11 @@ document.getElementById('order-id-input')
      match.forEach(element => {
              output += `<div  class="product-info">
                 <div class="detail" id="id">ORDER ID : ${element.id}</div>
-                <div class="detail" id="name">CUSTOMER ID : ${element.customer_id}</div>
+                <div class="detail" id="name">CUSTOMER ID : ${element.user_id}</div>
                 <div class="detail" id="email">PRODUCT ID : ${element.product_id}</div>
                 <div class="detail" id="Srole">QUANTITY : ${element.quantity}</div>
                 <div class="detail" id="Srole">ORDER PLACED ON : ${element.created_at}</div>
-                <form class="detail" method="get" action="/details/${element.customer_id}/${element.product_id}/${element.id}">
+                <form class="detail" method="get" action="/common/OrderDetails/${element.user_id}/${element.product_id}/${element.id}">
                     <button class="search-button" type="submit">Details</button>
                 </form>
             </div>`;
@@ -62,17 +62,17 @@ document.getElementById('customer-id-input')
 
     let input = event.target.value;
 
-    let match = data.filter(order => order.customer_id.toString().includes(input));
+    let match = data.filter(order => order.user_id.toString().includes(input));
     let output = "";
      
      match.forEach(element => {
              output += `<div  class="product-info">
                 <div class="detail" id="id">ORDER ID : ${element.id}</div>
-                <div class="detail" id="name">CUSTOMER ID : ${element.customer_id}</div>
+                <div class="detail" id="name">CUSTOMER ID : ${element.user_id}</div>
                 <div class="detail" id="email">PRODUCT ID : ${element.product_id}</div>
                 <div class="detail" id="Srole">QUANTITY : ${element.quantity}</div>
                 <div class="detail" id="Srole">ORDER PLACED ON : ${element.created_at}</div>
-                <form class="detail" method="get" action="/details/${element.customer_id}/${element.product_id}/${element.id}">
+                <form class="detail" method="get" action="/common/OrderDetails/${element.user_id}/${element.product_id}/${element.id}">
                     <button class="search-button" type="submit">Details</button>
                 </form>
             </div>`;

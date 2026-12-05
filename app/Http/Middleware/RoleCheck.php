@@ -4,20 +4,23 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
-class SecureStaff
+class RoleCheck
 {
     /**
      * Handle an incoming request.
      *
      * @param  Closure(Request): (Response)  $next
      */
-    public function handle(Request $request, Closure $next): Response
+    public function handle(Request $request, Closure $next, $role): Response
     {
-        if(auth('staff')->check() || auth('admin')->check()){
+        $rolesToFilter = explode(':', $role);
+        
+        if(Auth::check() && in_array(Auth::user()->role, $rolesToFilter)) {
             return $next($request);
         }
-        return redirect()->route('s.login');
+        return redirect('/');
     }
 }

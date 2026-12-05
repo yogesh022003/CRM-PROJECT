@@ -1,7 +1,7 @@
 let data = [];
 document.addEventListener('DOMContentLoaded',async function (){
     
-    const response = await fetch('http://127.0.0.1:8000/all_customers',{
+    const response = await fetch('http://127.0.0.1:8000/common/customers',{
         method : "GET",
         headers : {
             'Accept' : 'application/json',
@@ -14,10 +14,10 @@ document.addEventListener('DOMContentLoaded',async function (){
     let output = "";
     data.forEach(c => {
               output += `<div  class="product-info">
-                <div class="detail" id="id">ID : ${c.customer_id}</div>
+                <div class="detail" id="id">ID : ${c.id}</div>
                 <div class="detail" id="name">NAME : ${c.name}</div>
                 <div class="detail" id="Srole"> EMAIL : ${c.email}</div>
-                <form class="detail" method="get" action="/C_profile/${c.customer_id}">
+                <form class="detail" method="get" action="/common/Profile/${c.id}">
                     <button class="button" type="submit">Profile</button>
                 </form>
             </div>`;
@@ -38,10 +38,10 @@ document.getElementById('id-input')
     console.log(match);
     match.forEach(c => {
             output += `<div  class="product-info">
-                <div class="detail" id="id">ID : ${c.customer_id}</div>
+                <div class="detail" id="id">ID : ${c.id}</div>
                 <div class="detail" id="name">NAME : ${c.name}</div>
                 <div class="detail" id="Srole"> EMAIL : ${c.email}</div>
-                <form class="detail" method="get" action="/C_profile/${c.customer_id}">
+                <form class="detail" method="get" action="/common/Profile/${c.id}">
                     <button class="button" type="submit">Profile</button>
                 </form>
             </div>`;
@@ -61,10 +61,10 @@ document.getElementById('email-input')
     console.log(match);
     match.forEach(c => {
             output += `<div  class="product-info">
-                <div class="detail" id="id">ID : ${c.customer_id}</div>
+                <div class="detail" id="id">ID : ${c.id}</div>
                 <div class="detail" id="name">NAME : ${c.name}</div>
                 <div class="detail" id="Srole"> EMAIL : ${c.email}</div>
-                <form class="detail" method="get" action="/C_profile/${c.customer_id}">
+                <form class="detail" method="get" action="/common/Profile/${c.id}">
                     <button class="button" type="submit">Profile</button>
                 </form>
             </div>`;

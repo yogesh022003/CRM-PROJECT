@@ -7,11 +7,15 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Order extends Model
 {
-    protected $fillable = ['customer_id','product_id','quantity'];
+    protected $fillable = ['user_id','product_id','quantity'];
 
     public function product(){
         return $this->belongsTo(Product::class,'product_id');
     }
 
     protected $casts = ['created_at' => 'datetime:d-m-Y  h:i A'];
+
+    function getCustomer() {
+        return $this->hasMany(User::class, "id", "user_id");
+    }
 }

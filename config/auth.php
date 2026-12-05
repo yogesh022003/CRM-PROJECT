@@ -41,23 +41,7 @@ return [
         'web' => [
             'driver' => 'session',
             'provider' => 'users',
-        ],
-        'staff' => [
-            'driver' => 'session',
-            'provider' => 'staff',
-        ],
-        'customer' => [
-            'driver' => 'session',
-            'provider' => 'customer',
-        ],
-        'product' => [
-            'driver' => 'session',
-            'provider' => 'product',
-        ],
-        'admin' => [
-            'driver' => 'session',
-            'provider' => 'admin',
-        ],
+        ]
     ],
 
     /*
@@ -81,24 +65,7 @@ return [
         'users' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),
-        ],
-
-        'staff' => [
-            'driver' => 'eloquent',
-            'model' => App\Models\Staff::class,
-        ],
-        'customer' => [
-            'driver' => 'eloquent',
-            'model' => App\Models\Customer::class,
-        ],
-        'product' => [
-            'driver' => 'eloquent',
-            'model' => App\Models\Product::class,
-        ],
-        'admin' => [
-            'driver' => 'eloquent',
-            'model' => App\Models\Admin::class,
-        ],
+        ]
 
         // 'users' => [
         //     'driver' => 'database',

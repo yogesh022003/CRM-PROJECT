@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded',async function (){
     });
 
     data = await response.json();
+    console.log(data);
     const cid = Number(document.getElementById('cid').textContent.trim());
     let output = "";
     data.forEach(element => {
@@ -19,7 +20,7 @@ document.addEventListener('DOMContentLoaded',async function (){
                 <div class="detail" id="email">DESCRIPTION : ${element.description}</div>
                 <div class="detail" id="Srole">PRICE : ${element.SP}</div>
                 
-                <form class="detail" method="post" action="/order/${element.product_id}/${cid}">
+                <form class="detail" method="post" action="/OrderProduct/${element.product_id}/${cid}">
                     <input class="range" type="text" name="quantity" placeholder="..Quantity">
                     <button class="search-button" type="submit" onclick="return confirm('Confirm the purchase')">Buy</button>
                 </form>
@@ -44,7 +45,7 @@ document.getElementById('product-name')
                 <div class="detail" id="email">DESCRIPTION : ${element.description}</div>
                 <div class="detail" id="Srole">PRICE : ${element.SP}</div>
                 
-                <form class="detail" method="post" action="/order/${element.product_id}/${cid}">
+                <form class="detail" method="post" action="/OrderProduct/${element.product_id}/${cid}">
                     <input class="range" type="text" name="quantity" placeholder="..Quantity">
                     <button class="search-button" type="submit" onclick="return confirm('Confirm the purchase')">Buy</button>
                 </form>
@@ -59,7 +60,7 @@ document.getElementById('product-name')
 document.getElementById('range').addEventListener('submit',async function (event){
     event.preventDefault();
     const formdata = new FormData(this);
-    const response2 = await fetch('http://127.0.0.1:8000/prange',{
+    const response2 = await fetch('http://127.0.0.1:8000/range',{
         method : "POST",
         body : JSON.stringify(Object.fromEntries(formdata)),
         headers : {
@@ -80,7 +81,7 @@ document.getElementById('range').addEventListener('submit',async function (event
                 <div class="detail" id="email">DESCRIPTION : ${element.description}</div>
                 <div class="detail" id="Srole">PRICE : ${element.SP}</div>
                 
-                <form class="detail" method="post" action="/order/${element.product_id}/${cid}">
+                <form class="detail" method="post" action="/OrderProduct/${element.product_id}/${cid}">
                     <input class="range" type="text" name="quantity" placeholder="..Quantity">
                     <button class="search-button" type="submit" onclick="return confirm('Confirm the purchase')">Buy</button>
                 </form>

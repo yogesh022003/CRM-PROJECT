@@ -3,51 +3,6 @@
    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
 
-.header{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background-color: #1B2235;
-    height: 85px;
-    color: whitesmoke;
-    position: fixed;
-    width: 100%;
-}
-
-
-.popup{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    
-    width: 50%;
-    font-size: 25px;
-    color: white;
-}
-
-.profile{
-    display: flex;
-}
-
-
-.profile-logo{
-    
-    height:50px;
-    width: 70px;
-    transform: scale(0.9);
-    transition: opacity , 0.3s;
-    
-}
-
-.profile-button{
-    background-color: #1B2235;
-    border-style: none;
-}
-
-.profile-logo:hover{
-    opacity: 0.5;
-    cursor: pointer;
-}
 
 .content{
     display: flex;
@@ -303,98 +258,8 @@
     justify-content: center;
 }
 
-.extra{
-    
-    margin-top: 50px;
-    margin-left: 20px;
-    margin-right: 20px;
 
-}
 
-.side-bar{
-    background-color: #1E2437;
-    display: flex;
-    flex-direction: column;
-    width: 250px;
-    color: white;
-    margin-top: 85px;
-    position: fixed;
-    height: 100%;
-
-    
-
-}
-
-.side-content{
-    color: white;
-    background-color: #1E2437;
-    border-style: none;
-    height: 65px;
-    display: flex;
-    transition: background-color , 0.3s;    
-    width: 100%;
-}
-
-.side-content:hover{
-    background-color: chocolate;
-    cursor: pointer;
-}
-
-.side-product-logo{
-    width: 20px;
-    transform:scale(1.5);
-}
-.side-cus-logo{
-    
-    width: 20px;
-    transform:scale(4.2);
-}
-.side-stock-logo{
-    
-    width: 20px;
-    transform:scale(2.3);
-}
-.side-logout-logo{
-    
-    width: 20px;
-    transform:scale(1.5);
-}
-.side-complaint-logo{
-    
-    width: 20px;
-    transform:scale(2);
-}
-.side-staff-logo{
-    
-    width: 20px;
-    transform:scale(1.6);
-}
-.side-cart-logo{
-    
-    width: 20px;
-    transform:scale(2);
-}
-
-.side-icon{
-    
-    width: 30%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.side-text{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-#sep{
-    height: 80px;
-    border-bottom: 2px solid black;
-    border-bottom-left-radius: 20px;
-
-}
 
 
 

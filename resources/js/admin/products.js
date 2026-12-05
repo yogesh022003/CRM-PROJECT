@@ -1,7 +1,7 @@
 let data = [];
 document.addEventListener('DOMContentLoaded',async function (){
     
-    const response = await fetch('http://127.0.0.1:8000/products',{
+    const response = await fetch('http://127.0.0.1:8000/admin/products',{
         method : "GET",
         headers : {
             'Accept' : 'application/json',

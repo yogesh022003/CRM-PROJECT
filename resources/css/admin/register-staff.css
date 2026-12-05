@@ -141,7 +141,7 @@
     color: white;
     background-color: #1E2437;
     border-style: none;
-    height: 65px;
+    height: 60px;
     display: flex;
     transition: background-color , 0.3s;
     border-bottom-left-radius:20px ;
@@ -209,7 +209,7 @@
 }
 
 #sep{
-    height: 80px;
+    height: 65px;
     border-bottom: 2px solid black;
     border-bottom-left-radius: 20px;
 

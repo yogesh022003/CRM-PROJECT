@@ -17,6 +17,12 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->enum('role', ['admin', 'customer', "staff"]);
+            $table->string('region')->nullable();
+            $table->string('animal')->nullable();
+            $table->string('car')->nullable();
+            $table->integer('balance')->default(0);
+            $table->integer('salaray')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

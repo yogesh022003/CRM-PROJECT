@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('complaints', function (Blueprint $table) {
             $table->id('complaint_no');
-            $table->foreignId('product_id')->constrained('products','product_id');
-            $table->foreignId('customer_id')->constrained('customers','customer_id');
+            $table->bigInteger("user_id");
+            $table->bigInteger("product_id");
             $table->text('body');
             $table->timestamps();
 

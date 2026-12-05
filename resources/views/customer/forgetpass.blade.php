@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    @vite('resources/css/customer/update.css')
+    @vite('resources/css/customer/Clogin.css')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
@@ -22,7 +22,7 @@
         <div class="welcome">ANSWER THE FOLLOWING </div>
 
         <div class="product-info">
-           <form class="form" method="post" action="{{route('customer.resetpassword')}}">
+           <form class="form" method="post" action="/ResetPassword">
                 @csrf
                 <div id="f" class="label">
                     <label class="label-child" for="email">Email</label>
@@ -42,6 +42,13 @@
                 <div class="input">
                     <input class="input-child" type="text" name="car" placeholder="..Your favourite car">
                 </div>
+                <div id="msg" class="input">
+                    @if ($errors->any())
+                        @foreach ($errors->all() as $error)
+                            {{ $error }}
+                        @endforeach
+                    @endif
+                </div> 
                 <div class="button">
                     <button class="button-child" type="submit">Submit</button>
                 </div>

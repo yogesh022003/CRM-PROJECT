@@ -16,7 +16,7 @@
         <div style="margin-left: 20px; font-size:30px">
            WELCOME TO MY CRM SYSTEM
         </div>
-        <form class="head-signup" method="get" action="{{route('c.signup')}}">
+        <form class="head-signup" method="get" >
             <button class="signup-button" type="submit">Signup</button>
         </form>
         
@@ -29,7 +29,7 @@
         <div class="welcome">LOGIN</div>
 
         <div class="product-info">
-           <form class="form" method="post" action="{{route('customer.login')}}">
+           <form class="form" method="post" action="/login">
                 @csrf
                  <div id="f" class="label">
                     <label class="label-child" for="name">Name</label>

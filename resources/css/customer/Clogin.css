@@ -1,111 +1,148 @@
-.body{
-    background-color: rgb(43, 36, 36);
-    display: flex;
-    justify-content: center;
-    
+.body {
+   margin: 0px;
+   font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+   background-color: #F4F3FC;
 }
 
-.login-container{
-  
-    flex-direction: column;
-    margin-top: 200px;
-    display: flex;
-    width: 450px;
-    
-    
-    
+.head-signup{
+    height: 100%;
     
 }
-
-.name{
-   
-    height: 45px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: 'Roboto' , sans-serif;
-    font-size: 20px;
-    justify-content: space-around;
-    margin-bottom: 10px;
-}
-.input-name{
-    height: 80%;
-    border-radius: 5px;
+.signup-button{
+    height: 100%;
+    width: 100px;
+    background-color: #1B2235;
     border-style: none;
-    width: 60%;
-}
-
-.email{
-   
-    height: 45px;
-    display: flex;
-    justify-content: center;
-    font-family: 'Roboto' , sans-serif;
-    align-items: center;
-    margin-bottom: 10px;
-}
-
-.email-input{
-    height: 80%;
-    border-radius: 5px;
-    border-style: none;
-    width: 60%;
-}
-
-.password{
-    
-    height: 45px;
-    display: flex;
-    justify-content: center;
-    font-family: 'Roboto' , sans-serif;
-    align-items: center;
-    margin-bottom: 10px;
-}
-
-.password-input{
-    height: 80%;
-    border-radius: 5px;
-    border-style: none;
-    width: 60%;
-}
-
-.login-button{
-    
-    height: 45px;
-    display: flex;
-    justify-content: center;
-    font-family: 'Roboto' , sans-serif;
-    align-items: center;
-    height: 60px;
-    margin-left: 85px;
-    margin-right: 85px;
-}
-
-.login-button-child{
-    height: 60%;
-    width: 100%;
-    background-color: rgb(30, 12, 223);
-    border-style: none;
-    border-radius: 80px;
     color: white;
-}
-
-.forgetpass-button{
+    transition: color,0.3s;
+    font-size: 20px;
    
-    height: 45px;
+}
+.signup-button:hover{
+    background-color: white;
+    color: #1B2235;
+    cursor: pointer;
+}
+
+.header{
     display: flex;
-    justify-content: center;
-    font-family: 'Roboto' , sans-serif;
     align-items: center;
-    margin-left: 85px;
-    margin-right: 85px;
-}
-
-.forgetpass-button-child{
-
+    justify-content: space-between;
+    background-color: #1B2235;
+    height: 85px;
+    color: whitesmoke;
     width: 100%;
-    height: 70%;
-    border-radius: 85px;
-    border-style: none;
+    position: fixed;
+}
+
+.content{
+    display: flex;
+    height: 100%;
+    
+    
+    
+}
+
+.main-content{
+    
+    background-color: #F4F3FC;
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    margin-top: 85px;
+    
+}
+
+.welcome{
+
+   background: linear-gradient(to right , #85B0FD , #5987FC , #A3A2F9); 
+   height: 120px;
+   margin: 20px;
+   border-radius: 10px;
+   display: flex;
+   font-size: 50px;
+   align-items: center;
+   justify-content: center;
+   font-weight: bold;
+   
+}
+
+.product-info{
+    
+    background-color: #FFFFFF;
+    margin: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    font-size: 30px;
+    margin-left:35% ;
+    border-radius: 15px;
+    width: 500px;
+    height: 100%;
+
+    
 
 }
+
+.form{
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+    
+    
+}
+
+.input{
+    margin-left: 60px;
+    margin-right: 60px;
+    margin-bottom: 20px;
+    
+}
+
+.input-child{
+    height: 100%;
+    width: 100%;
+    border-radius: 10px;
+    border: 2px solid #D5DFF8;    
+}
+
+.label{
+    font-weight: bold;
+    margin-left: 60px;
+    text-align: left;
+    margin-bottom: 5px;
+    margin-top: 5px;
+    color: #174477;
+    font-size: 20px;
+}
+
+
+.button{
+    margin-top: 20px;
+    margin-left: 60px;
+    margin-right: 53px;
+    
+    
+}
+.button-child{
+    height: 100%;
+    width: 50%;
+    border-radius: 10px;
+    background-color: #2878C7;
+    border-style: none;
+    color: white;
+    transition: color , 0.3s;
+}
+
+.button-child:hover{
+    background-color: #1E5F9E;
+    cursor: pointer;
+}
+
+#msg{
+    font-size: 15px;
+}
+
+

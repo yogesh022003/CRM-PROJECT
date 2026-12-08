@@ -5,15 +5,16 @@
     @vite('resources/js/complaint.js')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Complaints · CRM System</title>
+    @vite('resources/css/crm-theme.css')
 </head>
-<body class="body">
+<body class="body crm-theme crm-theme-workspace">
 
-@include('common.header')
+@include('common.header', ['pageLabel' => 'Complaints'])
 
 <div class="content">
     
-    @include('common.sidebar')
+    @include('common.sidebar', ['showWorkspaceBrand' => true])
 
     <div class="main-content">
         <div class="welcome">COMPLAINTS !</div>
@@ -26,9 +27,9 @@
                 </form>
             </div>
             
-        <div id="loop">
-
-        </div>
+        <x-record-table label="Complaints" :columns="['Complaint ID', 'Customer ID', 'Product ID', 'Issue', 'Filed on']" :live="true">
+            <tr><td colspan="5" class="crm-table-empty">Loading records…</td></tr>
+        </x-record-table>
     </div>
 
 </div>    

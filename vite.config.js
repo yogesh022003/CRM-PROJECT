@@ -1,18 +1,21 @@
+import { readdirSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
-import { bunny } from 'laravel-vite-plugin/fonts';
 import tailwindcss from '@tailwindcss/vite';
+
+const entries = ['css', 'js'].flatMap(directory => {
+    const root = `resources/${directory}`;
+
+    return readdirSync(root, { recursive: true })
+        .filter(file => /\.(css|js)$/.test(file))
+        .map(file => `${root}/${file.replaceAll('\\', '/')}`);
+}).sort();
 
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
+            input: entries,
             refresh: true,
-            fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
-                }),
-            ],
         }),
         tailwindcss(),
     ],

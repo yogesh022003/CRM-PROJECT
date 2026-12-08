@@ -4,33 +4,30 @@
     @vite('resources/css/customer/update.css')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Verify password · CRM System</title>
+    @vite('resources/css/crm-theme.css')
 </head>
-<body class="body">
+<body class="body crm-theme crm-theme-workspace crm-theme-form crm-theme-registration">
     
 
-    @include('customer.header')
+    @include('customer.header', ['pageLabel' => 'Verify password'])
 
  <div class="content">
-    @include('customer.sidebar')
+    @include('customer.sidebar', ['showWorkspaceBrand' => true])
 
     <div class="main-content">
         <div class="welcome">VERIFICATION</div>
 
         <div class="product-info">
-           <form class="form" method="post" action="/VerifyPassword">
+           <form class="form" method="post" action="/password/verify">
                 @csrf
-                <div id="f" class="label">
+                <div class="crm-registration-field">
                     <label class="label-child" for="email">Email</label>
+                    <input id="email" class="input-child" type="text" name="email" placeholder="..Enter your email">
                 </div>
-                <div class="input">
-                    <input class="input-child" type="text" name="email" placeholder="..Enter your email">
-                </div>
-                <div class="label">
+                <div class="crm-registration-field">
                     <label class="label-child" for="password">Verify old password</label>
-                </div>
-                <div class="input">
-                    <input class="input-child" type="password" name="password" placeholder="..Enter your old password">
+                    <input id="password" class="input-child" type="password" name="password" placeholder="..Enter your old password">
                 </div>
                 <div id="incorrect">
                     @if(session('incorrect'))

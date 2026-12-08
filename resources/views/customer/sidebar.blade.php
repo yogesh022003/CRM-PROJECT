@@ -77,48 +77,45 @@
     justify-content: center;
 }
 
-#sep{
-    height: 80px;
-    border-bottom: 2px solid black;
-    border-bottom-left-radius: 20px;
-
-}
 </style>
 
 <div class="side-bar">
+    @if ($showWorkspaceBrand ?? false)
+        <div class="crm-sidebar-brand"><span><x-sidebar-icon name="dashboard" /></span> CRM System</div>
+    @endif
 
     <form  action="/welcome" method="get">
-        <button  class="side-content" type="submit">
+        <button @if (request()->is('welcome')) aria-current="page" @endif  class="side-content" type="submit">
             <div class="side-icon">
-                <img class="side-product-logo" src="/images/home-button.png">
+                <x-sidebar-icon name="home" />
             </div>
             <div class="side-text">Home</div>
         </button>
     </form>    
 
     <form  action="/products" method="get">
-        <button id="sep" class="side-content" type="submit">
+        <button @if (request()->is('products')) aria-current="page" @endif class="side-content" type="submit">
             <div class="side-icon">
-                <img class="side-product-logo" src="/images/product-logo.png">
+                <x-sidebar-icon name="products" />
             </div>
             <div class="side-text">Buy Products</div>
         </button>
     </form>
         
-    <form action="/orders/{{session('customer')['id']}}" method="get" >
-        <button class="side-content" type="submit">
+    <form action="/orders" method="get" >
+        <button @if (request()->is('orders')) aria-current="page" @endif class="side-content" type="submit">
             <div class="side-icon">
-                <img class="side-cart-logo" src="/images/cart-logo.png">
+                <x-sidebar-icon name="orders" />
             </div>
             <div class="side-text">Your Orders</div>
         </button>
     </form>
         
 
-    <form action="/FileComplaint" method="get" >
-        <button id="sep" class="side-content" type="submit">
+    <form action="/complaint/file" method="get" >
+        <button @if (request()->is('complaint/file')) aria-current="page" @endif class="side-content" type="submit">
             <div class="side-icon">
-                <img class="side-complaint-logo" src="/images/complaint-logo.png">
+                <x-sidebar-icon name="complaints" />
             </div>
             <div class="side-text">Register Complaints</div>
         </button>
@@ -127,7 +124,7 @@
     <form  action="/logout" method="get">
         <button id="l" class="side-content" type="submit" onclick="return confirm('Do you want to logout ?')">
             <div class="side-icon">
-                <img class="side-logout-logo" src="/images/logout-logo.png">
+                <x-sidebar-icon name="logout" />
             </div>
             <div class="side-text">Logout</div>
         </button>

@@ -5,17 +5,18 @@
     @vite('resources/css/admin/products.css')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Products · CRM System</title>
+    @vite('resources/css/crm-theme.css')
 </head>
-<body class="body">
+<body class="body crm-theme crm-theme-workspace">
 
 <div class="layout">    
 
-    @include('common.header')
+    @include('common.header', ['pageLabel' => 'Products'])
 
 <div class="content">
 
-    @include('common.sidebar')
+    @include('common.sidebar', ['showWorkspaceBrand' => true])
 
     <div class="main-content">
         <div class="welcome">PRODUCTS</div>
@@ -35,9 +36,9 @@
                     
                 </form>
             </div>
-        <div id="loop">
-
-        </div>
+        <x-record-table label="Products" :columns="['ID', 'Name', 'Description', 'Cost price', 'Selling price', 'Sold', 'In stock', 'Profit', 'Actions']" :live="true">
+            <tr><td colspan="9" class="crm-table-empty">Loading records…</td></tr>
+        </x-record-table>
     </div>
 </div>
 </div>    

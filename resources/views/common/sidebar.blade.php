@@ -33,45 +33,6 @@
     cursor: pointer;
 }
 
-.home-button{
-    width: 20px;
-    transform: scale(2);
-}
-.side-product-logo{
-    width: 20px;
-    transform:scale(1.5);
-}
-.side-cus-logo{
-    
-    width: 20px;
-    transform:scale(4.2);
-}
-.side-stock-logo{
-    
-    width: 20px;
-    transform:scale(2.3);
-}
-.side-logout-logo{
-    
-    width: 20px;
-    transform:scale(1.5);
-}
-.side-complaint-logo{
-    
-    width: 20px;
-    transform:scale(2);
-}
-.side-staff-logo{
-    
-    width: 20px;
-    transform:scale(1.6);
-}
-.side-cart-logo{
-    
-    width: 20px;
-    transform:scale(2);
-}
-
 .side-icon{
     
     width: 30%;
@@ -86,27 +47,25 @@
     justify-content: center;
 }
 
-#sep{
-    height: 65px;
-    border-bottom: 2px solid black;
-    border-bottom-left-radius: 20px;
-
+.side-icon .sidebar-outline-icon {
+    width: 28px;
+    height: 28px;
+    flex: none;
+    color: #f4f7fc;
 }
-
-#active:active{
-    background-color: chocolate;
-}
-
 </style>
 
 <div class="side-bar">
+    @if ($showWorkspaceBrand ?? false)
+        <div class="crm-sidebar-brand"><span><x-sidebar-icon name="dashboard" /></span> CRM System</div>
+    @endif
 
         @if(Auth::user()->role == 'admin' || Auth::user()->role == 'staff')
 
             <form  action="/common/dashboard" >    
-                <button id="active" class="side-content" type="submit">
+                <button @if (request()->is('common/dashboard')) aria-current="page" @endif class="side-content" type="submit">
                     <div class="side-icon">
-                        <img class="home-button" src="/images/home-button.png">
+                        <x-sidebar-icon name="home" />
                     </div>
                     <div class="side-text">Home</div>
                 </button>
@@ -116,28 +75,28 @@
 
         @if(Auth::user()->role == 'admin')
 
-            <form  action="/admin/NewEmployee" method="get">
-                <button id="active" class="side-content" type="submit">
+            <form  action="/admin/employee/register" method="get">
+                <button @if (request()->is('admin/employee/register')) aria-current="page" @endif class="side-content" type="submit">
                     <div class="side-icon">
-                        <img class="side-staff-logo" src="/images/add-staff.png">
+                        <x-sidebar-icon name="add-staff" />
                     </div>
                     <div class="side-text">Register New Staff</div>
                 </button>
             </form>
 
-            <form  action="/admin/Employees" method="get">
-                <button id="active" class="side-content" type="submit">
+            <form  action="/admin/employee" method="get">
+                <button @if (request()->is('admin/employee')) aria-current="page" @endif class="side-content" type="submit">
                     <div class="side-icon">
-                        <img class="side-cus-logo" src="/images/customer-logo.png">
+                        <x-sidebar-icon name="staff" />
                     </div>
                     <div class="side-text">View Staff Members</div>
                 </button>
             </form>
 
-            <form  action="/admin/ViewProducts" method="get">    
-                <button id="active" id="sep" class="side-content" type="submit">
+            <form  action="/common/product/view" method="get">
+                <button @if (request()->is('common/product/view')) aria-current="page" @endif class="side-content" type="submit">
                     <div class="side-icon">
-                        <img class="side-product-logo" src="/images/product-logo.png">
+                        <x-sidebar-icon name="products" />
                     </div>
                     <div class="side-text">View Products</div>
                 </button>
@@ -147,46 +106,46 @@
 
         @if(Auth::user()->role == 'admin' || Auth::user()->role == 'staff')
        
-            <form  action="/common/ViewCustomers" method="get">
-                <button id="active" class="side-content" type="submit">
+            <form  action="/common/customers/view" method="get">
+                <button @if (request()->is('common/customers/view')) aria-current="page" @elseif (request()->is('common/customer/profile/*')) aria-current="location" @endif class="side-content" type="submit">
                     <div class="side-icon">
-                        <img class="side-cus-logo" src="/images/customer-logo.png">
+                        <x-sidebar-icon name="customers" />
                     </div>
                     <div class="side-text">Customers</div>
                 </button>
             </form>
 
-            <form  action="/common/ViewOrders" method="get" >
-                <button id="active" class="side-content" type="submit">
+            <form  action="/common/orders/view" method="get" >
+                <button @if (request()->is('common/orders/view')) aria-current="page" @elseif (request()->is('common/order/details/*')) aria-current="location" @endif class="side-content" type="submit">
                     <div class="side-icon">
-                        <img class="side-cart-logo" src="/images/cart-logo.png">
+                        <x-sidebar-icon name="orders" />
                     </div>
                     <div class="side-text">All Orders</div>
                 </button>
             </form>
 
-            <form  action="/common/ViewStocks" method="get" >
-                <button id="active" id="sep" class="side-content" type="submit">
+            <form  action="/common/stocks/view" method="get" >
+                <button @if (request()->is('common/stocks/view')) aria-current="page" @endif class="side-content" type="submit">
                     <div class="side-icon">
-                        <img class="side-stock-logo" src="/images/stock-logo.png">
+                        <x-sidebar-icon name="stock" />
                     </div>
                     <div class="side-text">Check Stocks</div>
                 </button>
             </form>
 
-            <form  action="/common/NewProduct" >
-                <button id="active" class="side-content" type="submit">
+            <form  action="/common/product/add" >
+                <button @if (request()->is('common/product/add')) aria-current="page" @endif class="side-content" type="submit">
                     <div class="side-icon">
-                        <img class="side-product-logo" src="/images/product-logo.png">
+                        <x-sidebar-icon name="products" />
                     </div>
                     <div class="side-text">Register New Product</div>
                 </button>
             </form>
 
-            <form  action="/common/ViewComplaints" method="get" >
-                <button id="sep" class="side-content" type="submit">
+            <form  action="/common/complaints/view" method="get" >
+                <button @if (request()->is('common/complaints/view')) aria-current="page" @endif class="side-content" type="submit">
                     <div class="side-icon">
-                        <img class="side-complaint-logo" src="/images/complaint-logo.png">
+                        <x-sidebar-icon name="complaints" />
                     </div>
                     <div class="side-text">View Complaints</div>
                 </button>
@@ -197,9 +156,9 @@
         @if(Auth::user()->role == 'admin')
             
             <form  action="/logout" method="get">    
-                <button id="active" class="side-content" type="submit" onclick="return confirm('Do you want to logout ?')">
+                <button class="side-content" type="submit" onclick="return confirm('Do you want to logout ?')">
                     <div class="side-icon">
-                        <img class="side-logout-logo" src="/images/logout-logo.png">
+                        <x-sidebar-icon name="logout" />
                     </div>
                     <div class="side-text">Logout</div>
                 </button>
@@ -209,9 +168,9 @@
 
         @if(Auth::user()->role == 'staff')
             <form  action="/logout" method="get">
-                <button id="active" class="side-content" type="submit" onclick="return confirm('Do you want to logout ?')">
+                <button class="side-content" type="submit" onclick="return confirm('Do you want to logout ?')">
                     <div class="side-icon">
-                        <img class="side-logout-logo" src="/images/logout-logo.png">
+                        <x-sidebar-icon name="logout" />
                     </div>
                     <div class="side-text">Logout</div>
                 </button>

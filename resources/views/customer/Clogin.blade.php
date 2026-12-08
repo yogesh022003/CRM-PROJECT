@@ -5,12 +5,13 @@
      @vite('resources/css/customer/update.css')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Sign in · CRM System</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
+    @vite('resources/css/crm-theme.css')
 </head>
-<body class="body">
+<body class="body crm-theme crm-theme-guest">
     
     <div class="header">
         <div style="margin-left: 20px; font-size:30px">

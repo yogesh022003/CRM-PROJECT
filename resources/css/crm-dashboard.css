@@ -1,0 +1,306 @@
+.crm-dashboard {
+    --sidebar: #151d30;
+    --accent: #514bb5;
+    --accent-soft: #eeedfb;
+    --ink: #192238;
+    --secondary: #505d73;
+    --line: #dfe4ed;
+    display: grid;
+    grid-template-columns: 228px minmax(0, 1fr);
+    min-height: 100vh;
+    margin: 0;
+    background: #f5f7fb;
+    color: var(--ink);
+    font: 14px/1.45 system-ui, sans-serif;
+}
+
+.crm-dashboard *, .crm-dashboard *::before, .crm-dashboard *::after {
+    box-sizing: border-box;
+}
+
+.dashboard-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 20px 14px;
+    background: var(--sidebar);
+    color: white;
+}
+
+.dashboard-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-inline: 8px;
+    font-weight: 700;
+}
+
+.dashboard-brand > span {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--accent);
+}
+
+.dashboard-brand .sidebar-outline-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.dashboard-navigation .side-bar {
+    position: static;
+    flex: 1;
+    gap: 6px;
+    width: auto;
+    height: auto;
+    margin: 0;
+    background: transparent;
+}
+
+.dashboard-navigation .side-content {
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    height: auto;
+    min-height: 46px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #e0e6f3;
+    font: inherit;
+    text-align: left;
+}
+
+.dashboard-navigation .side-bar .side-content[aria-current] {
+    background: #303457;
+    color: white;
+}
+
+.dashboard-navigation .side-bar .side-content:hover,
+.dashboard-navigation .side-bar .side-content:focus-visible {
+    background: #40587f;
+    color: white;
+}
+
+.dashboard-navigation .side-icon {
+    flex: 0 0 24px;
+}
+
+.dashboard-navigation .side-icon .sidebar-outline-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.dashboard-navigation form[action="/logout"] {
+    margin-top: auto;
+}
+
+.dashboard-workspace {
+    min-width: 0;
+}
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 68px;
+    padding: 12px clamp(16px, 4vw, 48px);
+    border-bottom: 1px solid var(--line);
+    background: white;
+    color: var(--secondary);
+}
+
+.dashboard-current-page {
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.dashboard-identity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.dashboard-identity > div,
+.dashboard-user {
+    display: grid;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-identity strong {
+    color: var(--ink);
+}
+
+.dashboard-profile-button {
+    padding: 4px 8px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--secondary);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.dashboard-profile-button:hover,
+.dashboard-profile-button:focus-visible {
+    background: var(--accent-soft);
+}
+
+.dashboard-avatar,
+.dashboard-metric-icon {
+    display: grid;
+    flex: none;
+    width: 35px;
+    height: 35px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.dashboard-main {
+    padding: 26px clamp(16px, 4vw, 48px);
+}
+
+.dashboard-main .popup {
+    display: none;
+}
+
+.dashboard-main .popup:has(script) {
+    display: block;
+    margin-bottom: 16px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+}
+
+.dashboard-overview,
+.dashboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.dashboard-overview {
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.dashboard-overview h1 {
+    margin: 0;
+    font-size: clamp(1.65rem, 4vw, 2.25rem);
+    letter-spacing: -.025em;
+}
+
+.dashboard-actions button {
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: white;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dashboard-actions button:hover,
+.dashboard-actions button:focus-visible {
+    background: var(--accent-soft);
+}
+
+.dashboard-actions .dashboard-primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: white;
+}
+
+.dashboard-actions .dashboard-primary:hover,
+.dashboard-actions .dashboard-primary:focus-visible {
+    background: #433c9e;
+}
+
+.dashboard-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0;
+}
+
+.dashboard-metric {
+    display: grid;
+    justify-items: start;
+    gap: 6px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: white;
+    color: var(--secondary);
+    overflow-wrap: anywhere;
+}
+
+.dashboard-metric-icon {
+    border-radius: 8px;
+}
+
+.dashboard-metric-icon .sidebar-outline-icon {
+    width: 19px;
+    height: 19px;
+}
+
+.dashboard-metric dd {
+    grid-row: 2;
+    margin: 0;
+    color: var(--ink);
+    font-size: 1.65rem;
+    font-weight: 700;
+}
+
+.customer-dashboard-actions .dashboard-metric {
+    width: 100%;
+    height: 100%;
+    min-height: 100px;
+    gap: 12px;
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.customer-dashboard-actions .dashboard-metric:hover,
+.customer-dashboard-actions .dashboard-metric:focus-visible {
+    background: var(--accent-soft);
+}
+
+@media (max-width: 900px) {
+    .dashboard-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .crm-dashboard {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+    }
+
+    .dashboard-navigation {
+        gap: 10px;
+        padding-block: 12px;
+    }
+
+    .dashboard-navigation .side-bar {
+        flex-flow: row wrap;
+    }
+}

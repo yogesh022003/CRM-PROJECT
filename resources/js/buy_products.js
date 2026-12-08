@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded',async function (){
                 <div class="detail" id="email">DESCRIPTION : ${element.description}</div>
                 <div class="detail" id="Srole">PRICE : ${element.SP}</div>
                 
-                <form class="detail" method="post" action="/OrderProduct/${element.product_id}/${cid}">
+                <form class="detail" method="post" action="/product/order/${element.product_id}/${cid}">
                     <input class="range" type="text" name="quantity" placeholder="..Quantity">
                     <button class="search-button" type="submit" onclick="return confirm('Confirm the purchase')">Buy</button>
                 </form>
@@ -45,7 +45,7 @@ document.getElementById('product-name')
                 <div class="detail" id="email">DESCRIPTION : ${element.description}</div>
                 <div class="detail" id="Srole">PRICE : ${element.SP}</div>
                 
-                <form class="detail" method="post" action="/OrderProduct/${element.product_id}/${cid}">
+                <form class="detail" method="post" action="/product/order/${element.product_id}/${cid}">
                     <input class="range" type="text" name="quantity" placeholder="..Quantity">
                     <button class="search-button" type="submit" onclick="return confirm('Confirm the purchase')">Buy</button>
                 </form>
@@ -81,7 +81,7 @@ document.getElementById('range').addEventListener('submit',async function (event
                 <div class="detail" id="email">DESCRIPTION : ${element.description}</div>
                 <div class="detail" id="Srole">PRICE : ${element.SP}</div>
                 
-                <form class="detail" method="post" action="/OrderProduct/${element.product_id}/${cid}">
+                <form class="detail" method="post" action="/product/order/${element.product_id}/${cid}">
                     <input class="range" type="text" name="quantity" placeholder="..Quantity">
                     <button class="search-button" type="submit" onclick="return confirm('Confirm the purchase')">Buy</button>
                 </form>

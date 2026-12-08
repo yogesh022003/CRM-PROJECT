@@ -48,61 +48,23 @@
 </style>
 
 <div class="header">
+    @isset($pageLabel)
+        <span class="crm-page-label">{{ $pageLabel }}</span>
+    @else
     <div style="margin-left: 20px; font-size:30px">
         WELCOME TO MY CRM SYSTEM
     </div>
-    <div id="msg" class="popup">
-          
-        @if(session('cancel'))
-            {{session('cancel')}}
-            <script>
-                setTimeout(function(){
-                    document.getElementById('msg').remove();
-                },5000);
-            </script>
-        @endif
-
-        @if(session('deposite'))
-            {{session('deposite')}}
-            <script>
-                setTimeout(function(){
-                    document.getElementById('msg').remove();
-                },5000);
-            </script>
-        @endif
-
-        @if(session('done'))
-            {{session('done')}}
-            <script>
-                setTimeout(function(){
-                    document.getElementById('msg').remove();
-                },5000);    
-            </script>
-        @endif
-
-        @if(session('success'))
-            {{session('success')}}
-            <script>
-                setTimeout(function(){
-                    document.getElementById('msg').remove();
-                },5000);
-            </script>
-        @endif
-
-        @if(session('failed'))
-            {{session('failed')}}
-            <script>
-                setTimeout(function(){
-                    document.getElementById('msg').remove();
-                },5000);
-            </script>
-        @endif
-
-    </div>
+    @endisset
+    @include('customer.flash-messages')
 
     <form class="profile" method="get"  action="/profile/{{session('customer')['id']}}" >
-        <button class="profile-button">
-            <img class="profile-logo" src="/images/profile-logo-1.png">
+        <button class="profile-button" aria-label="My profile" @if (request()->is('profile/update', 'password/update', 'password')) aria-current="location" @elseif (request()->is('profile/*')) aria-current="page" @endif>
+            @isset($pageLabel)
+                <span class="crm-header-avatar" aria-hidden="true">{{ mb_substr(Auth::user()->name, 0, 1) }}</span>
+                <span>{{ Auth::user()->name }}</span>
+            @else
+                <img class="profile-logo" src="/images/profile-logo-1.png" alt="">
+            @endisset
         </button>
     </form>
 

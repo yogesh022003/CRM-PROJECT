@@ -4,17 +4,18 @@
     @vite('resources/css/admin-staff/customer-profile.css')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Customer profile · CRM System</title>
+    @vite('resources/css/crm-theme.css')
 </head>
-<body class="body">
+<body class="body crm-theme crm-theme-workspace">
 
 <div class="layout">    
 
-    @include('common.header')
+    @include('common.header', ['pageLabel' => 'Customer profile'])
 
 <div class="content">
     
-    @include('common.sidebar')
+    @include('common.sidebar', ['showWorkspaceBrand' => true])
 
     <div class="main-content">
         <div class="welcome">{{$profile->name}} Profile</div>
@@ -25,25 +26,26 @@
            <div class="detail">ACCOUNT CREATED ON : {{$profile->created_at}}</div>
         </div>
         <div class="topic">Orders</div>
-        @foreach($order as $o)
-        <div class="product-info">
-            <div class="detail">ORDER ID : {{$o->id}}</div>
-            <div class="detail">PRODUCT ID : {{$o->product['product_id']}}</div>
-            <div class="detail">PRODUCT NAME : {{$o->product['name']}}</div>
-            <div class="detail">PRICE : {{$o->product['SP']}}</div>
-            <div class="detail">PURCHASED ON : {{$o->created_at}}</div>
-            <div class="detail">QUANTITY : {{$o->quantity}}</div>
-        </div>
-        @endforeach
+        <x-record-table label="Customer orders" :columns="['Order ID', 'Product ID', 'Product', 'Price', 'Purchased on', 'Quantity']">
+            @forelse ($order as $o)
+                <tr>
+                    <td>{{ $o->id }}</td><td>{{ $o->product_id }}</td><td>{{ $o->product?->name ?? '—' }}</td>
+                    <td>{{ $o->product?->SP ?? '—' }}</td><td>{{ $o->created_at }}</td><td>{{ $o->quantity }}</td>
+                </tr>
+            @empty
+                <tr><td colspan="6" class="crm-table-empty">No orders yet.</td></tr>
+            @endforelse
+        </x-record-table>
         <div class="topic">Complaints</div>
-        @foreach($complaint as $c)
-        <div class="product-info">
-            <div class="detail">COMPLAINT NO : {{$c->complaint_no}}</div>
-            <div class="detail">PRODUCT ID : {{$c->product_id}}</div>
-            <div class="detail">ISSUE : {{$c->body}}</div>
-            <div class="detail">COMPLAINT REGISTERED ON : {{$c->created_at}}</div>
-        </div>
-        @endforeach
+        <x-record-table label="Customer complaints" :columns="['Complaint ID', 'Product ID', 'Issue', 'Filed on']">
+            @forelse ($complaint as $c)
+                <tr>
+                    <td>{{ $c->complaint_no }}</td><td>{{ $c->product_id }}</td><td>{{ $c->body }}</td><td>{{ $c->created_at }}</td>
+                </tr>
+            @empty
+                <tr><td colspan="4" class="crm-table-empty">No complaints yet.</td></tr>
+            @endforelse
+        </x-record-table>
     </div>
 </div>
 </div>    

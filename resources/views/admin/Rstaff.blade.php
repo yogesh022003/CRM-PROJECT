@@ -4,17 +4,18 @@
     @vite('resources/css/admin/register-staff.css')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Add staff · CRM System</title>
+    @vite('resources/css/crm-theme.css')
 </head>
-<body class="body">
+<body class="body crm-theme crm-theme-workspace crm-theme-form crm-theme-registration">
 
 <div class="layout">    
 
-@include('common.header')    
+@include('common.header', ['pageLabel' => 'Add staff'])
 
 <div class="content">
     
-    @include('common.sidebar')
+    @include('common.sidebar', ['showWorkspaceBrand' => true])
 
     <div class="main-content">
         <div id="error">
@@ -28,41 +29,29 @@
         <div class="product-info">
             <form class="form" method="post" action="/admin/hired">
                 @csrf
-                <div id="f" class="label">
+                <div class="crm-registration-field">
                     <label class="label-child" for="name">Name</label>
+                    <input id="name" class="input-child" type="text" name="name" placeholder=" Enter Name">
                 </div>
-                <div class="input">
-                    <input class="input-child" type="text" name="name" placeholder=" Enter Name">
-                </div>
-                <div class="label">
+                <div class="crm-registration-field">
                     <label class="label-child" for="email">Email</label>
+                    <input id="email" class="input-child" type="text" name="email" placeholder=" Enter Email">
                 </div>
-                <div class="input">
-                    <input class="input-child" type="text" name="email" placeholder=" Enter Email">
-                </div>
-                <div class="label">
+                <div class="crm-registration-field">
                     <label class="label-child" for="password">password</label>
+                    <input id="password" class="input-child" type="password" name="password" placeholder=" Enter Password">
                 </div>
-                <div class="input">
-                    <input class="input-child" type="password" name="password" placeholder=" Enter Password">
-                </div>
-                <div class="label">
+                <div class="crm-registration-field">
                     <label class="label-child" for="salaray">Salary</label>
+                    <input id="salaray" class="input-child" type="text" name="salaray" placeholder=" Enter Salary">
                 </div>
-                <div class="input">
-                    <input class="input-child" type="text" name="salaray" placeholder=" Enter Salary">
-                </div>
-                <div class="label">
+                <div class="crm-registration-field">
                     <label class="label-child" for="region">Region</label>
+                    <input id="region" class="input-child" type="text" name="region" placeholder="Enter Region">
                 </div>
-                <div class="input">
-                    <input class="input-child" type="text" name="region" placeholder="Enter Region">
-                </div>
-                <div class="label">
+                <div class="crm-registration-field">
                     <label class="label-child" for="role">Role</label>
-                </div>
-                <div class="input">
-                    <input class="input-child" type="text" name="role" placeholder="Enter Role">
+                    <input id="role" class="input-child" type="text" name="role" placeholder="Enter Role">
                 </div>
                 <div class="button">
                     <button class="button-child">Register</button>

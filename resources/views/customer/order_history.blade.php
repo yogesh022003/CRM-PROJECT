@@ -4,34 +4,39 @@
     @vite('resources/css/customer/orders.css')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Your orders · CRM System</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
+    @vite('resources/css/crm-theme.css')
 </head>
-</head>
-<body class="body">
+<body class="body crm-theme crm-theme-workspace">
     
-@include('customer.header')
+@include('customer.header', ['pageLabel' => 'Your orders'])
 
 <div class="content">
-    @include('customer.sidebar')
+    @include('customer.sidebar', ['showWorkspaceBrand' => true])
     <div class="main-content">
         <div class="welcome">YOUR ORDERS</div>
-        @foreach($orders as $o)
-        <div class="product-info">
-              
-            <div class="detail">ORDER ID : {{$o->id}}</div>
-            <div class="detail">NAME : {{$o->product['name']}}</div>
-            <div class="detail">PRODUCT ID : {{$o->product['product_id']}}</div>
-            <div class="detail">PRICE : {{$o->product['SP']}}</div>
-            <div class="detail">QUANTITY : {{$o->quantity}}</div>
-            <div class="detail">ORDER PLACED ON : {{$o->created_at}}</div>
-            <form class="detail" method="get" action="/CancelOrder/{{$o->id}}">
-                <button class="button" type="submit" onclick="confirm('do u want to cancel this order ?')">Cancel this order</button>
-            </form>
-        </div>    
-        @endforeach
+        <x-record-table label="Your orders" :columns="['Order ID', 'Product', 'Product ID', 'Price', 'Quantity', 'Placed on', 'Actions']">
+            @forelse ($orders as $o)
+                <tr>
+                    <td>{{ $o->id }}</td>
+                    <td>{{ $o->product?->name ?? '—' }}</td>
+                    <td>{{ $o->product_id }}</td>
+                    <td>{{ $o->product?->SP ?? '—' }}</td>
+                    <td>{{ $o->quantity }}</td>
+                    <td>{{ $o->created_at }}</td>
+                    <td>
+                        <form class="crm-table-action" method="get" action="/order/cancel/{{ $o->id }}">
+                            <button class="button" type="submit" onclick="return confirm('Cancel this order?')">Cancel order</button>
+                        </form>
+                    </td>
+                </tr>
+            @empty
+                <tr><td colspan="7" class="crm-table-empty">No orders yet.</td></tr>
+            @endforelse
+        </x-record-table>
     </div>
 
 

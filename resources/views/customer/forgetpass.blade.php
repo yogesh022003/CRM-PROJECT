@@ -4,9 +4,10 @@
     @vite('resources/css/customer/Clogin.css')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Forgot password · CRM System</title>
+    @vite('resources/css/crm-theme.css')
 </head>
-<body class="body">
+<body class="body crm-theme crm-theme-guest">
 
 <div class="header">
         <div style="margin-left: 20px; font-size:30px">
@@ -22,7 +23,7 @@
         <div class="welcome">ANSWER THE FOLLOWING </div>
 
         <div class="product-info">
-           <form class="form" method="post" action="/ResetPassword">
+           <form class="form" method="post" action="/password/reset">
                 @csrf
                 <div id="f" class="label">
                     <label class="label-child" for="email">Email</label>

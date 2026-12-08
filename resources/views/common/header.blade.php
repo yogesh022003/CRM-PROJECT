@@ -13,61 +13,25 @@
     
     
 <div class="header">
-    @if(Auth::user()->role == 'staff')
+    @if (isset($pageLabel))
+        <span class="crm-page-label">{{ $pageLabel }}</span>
+        <div class="crm-header-identity">
+            <span class="crm-header-avatar" aria-hidden="true">{{ mb_substr(Auth::user()->name, 0, 1) }}</span>
+            <div><strong>{{ Auth::user()->name }}</strong><span>{{ ucfirst(Auth::user()->role) }}</span></div>
+        </div>
+    @elseif(Auth::user()->role == 'staff')
     <div class="header">
         <div style="margin-left: 20px; font-size:30px">
            Staff Panel
         </div>
     </div>
-    @endif
-    @if(Auth::user()->role == 'admin')
+    @elseif(Auth::user()->role == 'admin')
     <div class="header">
         <div style="margin-left: 20px; font-size:30px">
            Admin Panel
         </div>
     </div>
     @endif
-    <div id="msg" class="popup">
-        @if(session('fired'))
-            {{session('fired')}}
-        <script>
-        setTimeout(function(){
-            document.getElementById('msg').remove();
-        },5000);
-        </script>
-        @endif
-        @if(session('removed'))
-            {{session('removed')}}
-        <script>
-            setTimeout(function(){
-                document.getElementById('msg').remove();
-            },5000);
-            </script>
-            @endif
-        @if(session('success'))
-            {{session('success')}}
-            <script>
-        setTimeout(function(){
-            document.getElementById('msg').remove();
-        },5000);
-            </script>
-        @endif
-        @if(session('registered'))
-            {{session('registered')}}
-            <script>
-        setTimeout(function(){
-            document.getElementById('msg').remove();
-        },5000);
-            </script>
-        @endif
-        @if(session('added'))
-            {{session('added')}}
-            <script>
-        setTimeout(function(){
-            document.getElementById('msg').remove();
-        },5000);
-            </script>
-        @endif
-    </div>
+    @include('common.flash-messages')
 </div>
 

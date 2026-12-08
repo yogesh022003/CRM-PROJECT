@@ -5,18 +5,19 @@
     @vite('resources/css/admin/staff-members.css')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Staff members · CRM System</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
+    @vite('resources/css/crm-theme.css')
 </head>
-<body class="body">
+<body class="body crm-theme crm-theme-workspace">
 
-@include('common.header')   
+@include('common.header', ['pageLabel' => 'Staff members'])
 
 <div class="content">
 
-    @include('common.sidebar')
+    @include('common.sidebar', ['showWorkspaceBrand' => true])
 
     <div class="main-content">
         <div class="welcome">Staff Members</div>
@@ -40,9 +41,9 @@
            
             
         </div>
-        <div id="loop">
-            
-        </div>
+        <x-record-table label="Staff members" :columns="['ID', 'Name', 'Email', 'Role', 'Region', 'Salary', 'Joined', 'Actions']" :live="true">
+            <tr><td colspan="8" class="crm-table-empty">Loading records…</td></tr>
+        </x-record-table>
         </div>
     </div>
 

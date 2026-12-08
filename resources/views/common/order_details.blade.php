@@ -1,20 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    @vite('Resources/css/admin-staff/order-details.css')
+    @vite('resources/css/admin-staff/order-details.css')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Order details · CRM System</title>
+    @vite('resources/css/crm-theme.css')
 </head>
-<body class="body">
+<body class="body crm-theme crm-theme-workspace">
 
 <div class="layout">    
 
-    @include('common.header')
+    @include('common.header', ['pageLabel' => 'Order details'])
 
 <div class="content">
     
-    @include('common.sidebar')
+    @include('common.sidebar', ['showWorkspaceBrand' => true])
 
     <div class="main-content">
         <div class="welcome">ORDER DETAILS</div>
